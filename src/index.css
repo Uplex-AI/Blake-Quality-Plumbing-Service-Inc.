@@ -1,0 +1,207 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Bitter', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    --brand-orange: #B45309;
+    --brand-orange-hover: #92400E;
+    --brand-cyan: #1B3147;
+    --brand-cyan-light: #F8F6F1;
+    --brand-ink: #24282E;
+    --brand-slate: #32343a;
+    --brand-muted: #43464d;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    color: var(--brand-ink);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .home-ambient__plane,
+  .home-cinematic__plane {
+    transform: none !important;
+    clip-path: none !important;
+    filter: none !important;
+  }
+}
+
+.home-ambient {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.home-ambient__plane,
+.home-cinematic__plane {
+  position: absolute;
+  inset: -8%;
+  transform: scale(1.04);
+  transform-origin: 52% 42%;
+  will-change: transform, opacity, clip-path;
+}
+
+.home-ambient.has-scroll-motion .home-ambient__plane {
+  --cinematic-p: 0.18;
+  clip-path: inset(
+    calc((1 - var(--cinematic-p)) * 14%)
+    calc((1 - var(--cinematic-p)) * 8%)
+    calc((1 - var(--cinematic-p)) * 18%)
+    calc((1 - var(--cinematic-p)) * 8%)
+  );
+  transform: translate3d(0, calc((0.36 - var(--cinematic-p)) * 14%), 0)
+    scale(calc(1.2 - (var(--cinematic-p) * 0.16)));
+  filter: saturate(calc(0.84 + var(--cinematic-p) * 0.18))
+    contrast(calc(0.95 + var(--cinematic-p) * 0.07));
+}
+
+.home-ambient__poster,
+.home-ambient__video,
+.home-cinematic__poster,
+.home-cinematic__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.home-ambient__poster {
+  z-index: 2;
+  opacity: 1;
+  transition: opacity 1.4s ease;
+}
+
+.home-ambient.is-live:not(.is-holding) .home-ambient__poster {
+  opacity: 0;
+}
+
+.home-ambient__hold-still {
+  z-index: 4;
+  opacity: 0;
+}
+
+.home-ambient.is-holding .home-ambient__hold-still {
+  opacity: 1;
+}
+
+.home-ambient.is-holding .home-ambient__poster:not(.home-ambient__hold-still) {
+  opacity: 0;
+}
+
+.home-ambient__video {
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 1.4s ease;
+}
+
+.home-ambient__video.is-leaving {
+  z-index: 2;
+  opacity: 1;
+}
+
+.home-ambient__video.is-active {
+  z-index: 3;
+  opacity: 1;
+}
+
+.home-hero-scrim {
+  background: linear-gradient(
+    90deg,
+    rgba(17, 22, 29, 0.94) 0%,
+    rgba(17, 22, 29, 0.78) 44%,
+    rgba(17, 22, 29, 0.22) 100%
+  );
+}
+
+.home-cinematic {
+  position: relative;
+  min-height: 14.5rem;
+}
+
+.home-cinematic__plane {
+  inset: 0;
+  transform: scale(1.03);
+  transform-origin: 50% 46%;
+}
+
+.home-cinematic .home-ambient {
+  position: absolute;
+}
+
+.home-cinematic-scrim {
+  background: linear-gradient(
+    180deg,
+    rgba(17, 22, 29, 0.08) 0%,
+    rgba(17, 22, 29, 0.18) 55%,
+    rgba(17, 22, 29, 0.55) 100%
+  );
+}
+
+@media (max-width: 639px) {
+  .home-ambient__plane {
+    transform-origin: 48% 38%;
+  }
+
+  .home-hero-scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(17, 22, 29, 0.42) 0%,
+      rgba(17, 22, 29, 0.72) 38%,
+      rgba(17, 22, 29, 0.94) 100%
+    );
+  }
+
+  .home-cinematic {
+    min-height: 12.5rem;
+  }
+}
+
+@media (min-width: 640px) {
+  .home-ambient__plane {
+    transform-origin: 68% 44%;
+  }
+}
+
+/* Admin portal only. The public site keeps its own type and color. */
+.admin-shell {
+  color: #172033;
+  background: #f3f6fb;
+}
+
+.admin-shell h1,
+.admin-shell h2,
+.admin-shell h3,
+.admin-shell .font-display {
+  font-family: var(--font-sans);
+  letter-spacing: -0.022em;
+}
+
+.admin-shell ::selection {
+  background: #f6c945;
+  color: #12356b;
+}
