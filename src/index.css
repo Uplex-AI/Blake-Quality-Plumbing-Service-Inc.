@@ -143,6 +143,23 @@
   min-height: 14.5rem;
 }
 
+.home-work-frame {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: #1b3147;
+}
+
+.home-work-frame .home-ambient {
+  position: absolute;
+  inset: 0;
+}
+
+.home-work-frame .home-ambient__plane {
+  inset: 0;
+  transform: scale(1.02);
+}
+
 .home-cinematic__plane {
   inset: 0;
   transform: scale(1.03);

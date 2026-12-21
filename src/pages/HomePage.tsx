@@ -237,11 +237,11 @@ export function HomePage({ settings, services, faqs }: HomePageProps) {
       {/* Section 3: Core Services */}
       <section className="py-16 sm:py-20 bg-gradient-to-br from-[#1B3147] via-[#1B3147] to-[#1B3147] text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <ScrollReveal className="text-center max-w-2xl mx-auto mb-12">
+          <ScrollReveal className="max-w-2xl mb-12">
             <h2 className="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight">
               The plumbing work, said plainly
             </h2>
-            <div className="mx-auto mt-3 w-16 h-1 bg-[#B45309] rounded-full" aria-hidden="true" />
+            <div className="mt-3 w-16 h-1 bg-[#B45309] rounded-full" aria-hidden="true" />
             <p className="mt-4 text-base text-blue-100">
               Residential and commercial plumbing, water heaters, drains, gas lines, backflow, and kitchen and bath remodeling.
             </p>
@@ -255,7 +255,7 @@ export function HomePage({ settings, services, faqs }: HomePageProps) {
                 <StaggerItem key={svc.id} className="h-full">
                   <Link
                     to={svc.slug}
-                    className="group h-full flex flex-col bg-white rounded-2xl border border-white/15 shadow-lg overflow-hidden hover:border-[#1B3147] hover:shadow-xl hover:-translate-y-1 hover:scale-[1.02] transition-all duration-300 ease-out"
+                    className="group h-full flex flex-col bg-white rounded-xl border border-white/15 shadow-lg overflow-hidden hover:border-[#B45309]/55 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 ease-out"
                   >
                     <div className="aspect-[4/3] overflow-hidden bg-slate-100">
                       <ResilientImage
@@ -290,19 +290,59 @@ export function HomePage({ settings, services, faqs }: HomePageProps) {
         </div>
       </section>
 
-      {/* Cinematic work strip: company footage, no extra claims */}
-      <section className="relative bg-[#1B3147] overflow-hidden" aria-label="A master plumber at a residential water heater">
-        <div className="home-cinematic aspect-[16/9] sm:aspect-[21/9] lg:aspect-[2.6/1]">
-          <InViewAmbientVideo
-            clips={COMPANY_CLIPS}
-            fallbackSrc={HOME_MEDIA.companyWork.poster}
-            fallbackAlt="A master plumber servicing a residential water heater and copper piping."
-            objectClassName="object-cover object-center"
-            playbackRate={1}
-            scrollMotion
-            rootMargin="56% 0px"
-          />
-          <div className="absolute inset-0 home-cinematic-scrim" aria-hidden="true" />
+      {/* Mid-page work footage: framed video with the four service links */}
+      <section
+        data-home-work-strip
+        className="py-14 sm:py-18 bg-[#F8F6F1] border-y border-slate-200/80"
+        aria-label="A master plumber at a residential water heater"
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-stretch">
+            <ScrollReveal className="lg:col-span-7">
+              <div className="home-work-frame relative overflow-hidden rounded-[1.35rem] border border-[#1B3147]/12 shadow-[0_22px_44px_-28px_rgba(27,49,71,0.55)] aspect-[16/10] sm:aspect-[16/9] min-h-[13.5rem]">
+                <InViewAmbientVideo
+                  clips={COMPANY_CLIPS}
+                  fallbackSrc={HOME_MEDIA.companyWork.poster}
+                  fallbackAlt="A master plumber servicing a residential water heater and copper piping."
+                  objectClassName="object-cover object-center"
+                  playbackRate={1}
+                  rootMargin="40% 0px"
+                />
+              </div>
+            </ScrollReveal>
+
+            <ScrollReveal delay={0.08} className="lg:col-span-5 flex">
+              <nav aria-label="Plumbing services" className="flex flex-col justify-center gap-3 w-full">
+                {coreServices.map((svc) => {
+                  const meta = CATEGORY_META[svc.category];
+                  const Icon = meta.icon;
+                  return (
+                    <Link
+                      key={svc.id}
+                      to={svc.slug}
+                      className="group flex items-start gap-3.5 rounded-xl bg-white border border-slate-200/90 px-4 py-3.5 sm:px-5 sm:py-4 shadow-xs hover:border-[#B45309]/55 hover:shadow-md transition-all duration-200"
+                    >
+                      <span className={`mt-0.5 inline-flex items-center justify-center w-10 h-10 rounded-lg shrink-0 ${meta.iconBg}`}>
+                        <Icon className="w-5 h-5" aria-hidden="true" />
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span className="block font-display text-lg font-bold text-[#24282E] group-hover:text-[#B45309] transition-colors">
+                          {meta.fallbackTitle}
+                        </span>
+                        <span className="mt-1 block text-sm text-[#43464d] leading-relaxed">
+                          {svc.shortDescription}
+                        </span>
+                        <span className="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-[#1B3147]">
+                          <span>Explore {meta.fallbackTitle}</span>
+                          <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />
+                        </span>
+                      </span>
+                    </Link>
+                  );
+                })}
+              </nav>
+            </ScrollReveal>
+          </div>
         </div>
       </section>
 
@@ -312,11 +352,11 @@ export function HomePage({ settings, services, faqs }: HomePageProps) {
       {/* Section 5: Featured Home Comfort Solutions */}
       <section className="py-16 sm:py-20 bg-gradient-to-br from-[#1B3147] via-[#1B3147] to-[#1B3147] text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <ScrollReveal className="text-center max-w-2xl mx-auto mb-10">
+          <ScrollReveal className="max-w-2xl mb-10">
             <h2 className="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight">
               Featured Home Comfort Solutions
             </h2>
-            <div className="mx-auto mt-3 w-16 h-1 bg-[#B45309] rounded-full" aria-hidden="true" />
+            <div className="mt-3 w-16 h-1 bg-[#B45309] rounded-full" aria-hidden="true" />
             <p className="mt-4 text-base text-blue-100">
               Repiping, backflow preventers, and kitchen and bath remodeling.
             </p>
@@ -326,7 +366,7 @@ export function HomePage({ settings, services, faqs }: HomePageProps) {
             <StaggerItem>
               <Link
                 to="/repiping"
-                className="group h-full block relative rounded-2xl overflow-hidden border border-white/15 bg-white shadow-lg hover:border-[#1B3147] hover:shadow-xl hover:-translate-y-1 hover:scale-[1.02] transition-all duration-300 ease-out"
+                className="group h-full block relative rounded-xl overflow-hidden border border-white/15 bg-white shadow-lg hover:border-[#B45309]/55 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 ease-out"
               >
                 <div className="aspect-[16/10] overflow-hidden">
                   <ResilientImage
@@ -349,7 +389,7 @@ export function HomePage({ settings, services, faqs }: HomePageProps) {
             <StaggerItem>
               <Link
                 to="/backflow"
-                className="group h-full block relative rounded-2xl overflow-hidden border border-white/15 bg-white shadow-lg hover:border-[#1B3147] hover:shadow-xl hover:-translate-y-1 hover:scale-[1.02] transition-all duration-300 ease-out"
+                className="group h-full block relative rounded-xl overflow-hidden border border-white/15 bg-white shadow-lg hover:border-[#B45309]/55 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 ease-out"
               >
                 <div className="aspect-[16/10] overflow-hidden">
                   <ResilientImage
@@ -372,7 +412,7 @@ export function HomePage({ settings, services, faqs }: HomePageProps) {
             <StaggerItem>
               <Link
                 to="/kitchen-bath"
-                className="group h-full block relative rounded-2xl overflow-hidden border border-white/15 bg-white shadow-lg hover:border-[#1B3147] hover:shadow-xl hover:-translate-y-1 hover:scale-[1.02] transition-all duration-300 ease-out"
+                className="group h-full block relative rounded-xl overflow-hidden border border-white/15 bg-white shadow-lg hover:border-[#B45309]/55 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 ease-out"
               >
                 <div className="aspect-[16/10] overflow-hidden">
                   <ResilientImage
@@ -398,14 +438,14 @@ export function HomePage({ settings, services, faqs }: HomePageProps) {
       {/* Section 6: Why people call the Blakes again */}
       <section className="py-16 sm:py-20 bg-[#F8F6F1] border-t border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <ScrollReveal className="text-center max-w-2xl mx-auto mb-12">
+          <ScrollReveal className="max-w-2xl mb-12">
             <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#24282E] tracking-tight">
               Why people call the Blakes again
             </h2>
-            <div className="mx-auto mt-3 w-16 h-1 bg-[#B45309] rounded-full" aria-hidden="true" />
+            <div className="mt-3 w-16 h-1 bg-[#B45309] rounded-full" aria-hidden="true" />
           </ScrollReveal>
 
-          <ScrollReveal className="mb-10 overflow-hidden rounded-2xl border border-slate-200">
+          <ScrollReveal className="mb-10 overflow-hidden rounded-[1.35rem] border border-slate-200">
             <ResilientImage
               src={IMAGE_ASSETS.teamVan}
               alt="A master plumber servicing a residential water heater and copper piping."
@@ -415,7 +455,7 @@ export function HomePage({ settings, services, faqs }: HomePageProps) {
 
           <StaggerGroup className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6">
             <StaggerItem className="h-full">
-              <div className="h-full rounded-2xl bg-white border border-slate-200 p-6 sm:p-7 flex flex-col justify-between gap-5 hover:border-[#1B3147]/45 hover:-translate-y-1 hover:scale-[1.03] hover:shadow-md transition-all duration-300 ease-out">
+              <div className="h-full rounded-xl bg-white border border-slate-200 p-6 sm:p-7 flex flex-col justify-between gap-5 hover:border-[#B45309]/45 hover:-translate-y-1 hover:shadow-md transition-all duration-300 ease-out">
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
                     <div className="w-11 h-11 rounded-xl bg-blue-50 text-[#1B3147] flex items-center justify-center">
@@ -437,7 +477,7 @@ export function HomePage({ settings, services, faqs }: HomePageProps) {
             </StaggerItem>
 
             <StaggerItem className="h-full">
-              <div className="h-full rounded-2xl bg-white border border-slate-200 p-6 sm:p-7 flex flex-col justify-between gap-5 hover:border-[#1B3147]/45 hover:-translate-y-1 hover:scale-[1.03] hover:shadow-md transition-all duration-300 ease-out">
+              <div className="h-full rounded-xl bg-white border border-slate-200 p-6 sm:p-7 flex flex-col justify-between gap-5 hover:border-[#B45309]/45 hover:-translate-y-1 hover:shadow-md transition-all duration-300 ease-out">
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
                     <div className="w-11 h-11 rounded-xl bg-blue-50 text-[#1B3147] flex items-center justify-center">
@@ -459,7 +499,7 @@ export function HomePage({ settings, services, faqs }: HomePageProps) {
             </StaggerItem>
 
             <StaggerItem className="h-full">
-              <div className="h-full rounded-2xl bg-white border border-slate-200 p-6 sm:p-7 flex flex-col justify-between gap-5 hover:border-[#1B3147]/45 hover:-translate-y-1 hover:scale-[1.03] hover:shadow-md transition-all duration-300 ease-out">
+              <div className="h-full rounded-xl bg-white border border-slate-200 p-6 sm:p-7 flex flex-col justify-between gap-5 hover:border-[#B45309]/45 hover:-translate-y-1 hover:shadow-md transition-all duration-300 ease-out">
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
                     <div className="w-11 h-11 rounded-xl bg-blue-50 text-[#1B3147] flex items-center justify-center">
@@ -481,7 +521,7 @@ export function HomePage({ settings, services, faqs }: HomePageProps) {
             </StaggerItem>
 
             <StaggerItem className="h-full">
-              <div className="h-full rounded-2xl bg-white border border-slate-200 p-6 sm:p-7 flex flex-col justify-between gap-5 hover:border-[#1B3147]/45 hover:-translate-y-1 hover:scale-[1.03] hover:shadow-md transition-all duration-300 ease-out">
+              <div className="h-full rounded-xl bg-white border border-slate-200 p-6 sm:p-7 flex flex-col justify-between gap-5 hover:border-[#B45309]/45 hover:-translate-y-1 hover:shadow-md transition-all duration-300 ease-out">
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
                     <div className="w-11 h-11 rounded-xl bg-blue-50 text-[#1B3147] flex items-center justify-center">
@@ -536,11 +576,11 @@ export function HomePage({ settings, services, faqs }: HomePageProps) {
       {/* Section 8: Frequently Asked Questions */}
       <section className="py-16 sm:py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <ScrollReveal className="text-center max-w-2xl mx-auto mb-12">
+          <ScrollReveal className="max-w-2xl mb-12">
             <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#24282E] tracking-tight">
               Frequently Asked Questions
             </h2>
-            <div className="mx-auto mt-3 w-16 h-1 bg-[#B45309] rounded-full" aria-hidden="true" />
+            <div className="mt-3 w-16 h-1 bg-[#B45309] rounded-full" aria-hidden="true" />
           </ScrollReveal>
 
           <ScrollReveal delay={0.05}>
@@ -548,7 +588,7 @@ export function HomePage({ settings, services, faqs }: HomePageProps) {
               {homeFaqs.map((faq) => {
                 const isOpen = openFaqId === faq.id;
                 return (
-                  <div key={faq.id} className="rounded-xl border border-slate-200 bg-[#F8F6F1] overflow-hidden">
+                  <div key={faq.id} className="rounded-xl border border-slate-200 bg-[#F8F6F1] overflow-hidden border-l-[3px] border-l-[#B45309]/70">
                     <button
                       type="button"
                       aria-expanded={isOpen}
